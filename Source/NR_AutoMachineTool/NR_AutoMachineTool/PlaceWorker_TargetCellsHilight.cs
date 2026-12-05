@@ -22,7 +22,7 @@ internal class PlaceWorker_TargetCellsHilight : PlaceWorker
             select t).SelectMany(t => Ops.Option(t as IRange)).FirstOption();
         if (option.HasValue)
         {
-            (from c in option.Value.GetAllTargetCells()
+            (from c in option.Value?.GetAllTargetCells()
                 select new
                 {
                     Cell = c,

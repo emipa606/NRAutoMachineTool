@@ -29,9 +29,9 @@ public abstract class Building_Base<T> : Building, IProductOutput where T : Thin
 
     private float totalWorkAmount;
 
-    private T working;
-
     private int workStartTick;
+
+    private T working;
 
     protected ModSetting_AutoMachineTool Setting => ModSetting;
 

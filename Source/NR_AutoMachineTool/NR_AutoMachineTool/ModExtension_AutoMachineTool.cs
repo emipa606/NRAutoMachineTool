@@ -6,15 +6,10 @@ namespace NR_AutoMachineTool;
 public class ModExtension_AutoMachineTool : DefModExtension
 {
     public readonly int tier = 1;
-    private IInputCellResolver inputCellResolver;
 
     public Type inputCellResolverType;
 
-    private IOutputCellResolver outputCellResolver;
-
     public Type outputCellResolverType;
-
-    private ITargetCellResolver targetCellResolver;
 
     public Type targetCellResolverType;
 
@@ -31,15 +26,15 @@ public class ModExtension_AutoMachineTool : DefModExtension
                 return null;
             }
 
-            if (targetCellResolver != null)
+            if (field != null)
             {
-                return targetCellResolver;
+                return field;
             }
 
-            targetCellResolver = (ITargetCellResolver)Activator.CreateInstance(targetCellResolverType);
-            targetCellResolver.Parent = this;
+            field = (ITargetCellResolver)Activator.CreateInstance(targetCellResolverType);
+            field?.Parent = this;
 
-            return targetCellResolver;
+            return field;
         }
     }
 
@@ -52,15 +47,15 @@ public class ModExtension_AutoMachineTool : DefModExtension
                 return null;
             }
 
-            if (outputCellResolver != null)
+            if (field != null)
             {
-                return outputCellResolver;
+                return field;
             }
 
-            outputCellResolver = (IOutputCellResolver)Activator.CreateInstance(outputCellResolverType);
-            outputCellResolver.Parent = this;
+            field = (IOutputCellResolver)Activator.CreateInstance(outputCellResolverType);
+            field?.Parent = this;
 
-            return outputCellResolver;
+            return field;
         }
     }
 
@@ -73,15 +68,15 @@ public class ModExtension_AutoMachineTool : DefModExtension
                 return null;
             }
 
-            if (inputCellResolver != null)
+            if (field != null)
             {
-                return inputCellResolver;
+                return field;
             }
 
-            inputCellResolver = (IInputCellResolver)Activator.CreateInstance(inputCellResolverType);
-            inputCellResolver.Parent = this;
+            field = (IInputCellResolver)Activator.CreateInstance(inputCellResolverType);
+            field?.Parent = this;
 
-            return inputCellResolver;
+            return field;
         }
     }
 }

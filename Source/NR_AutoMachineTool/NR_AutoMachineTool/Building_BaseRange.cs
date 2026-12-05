@@ -216,7 +216,7 @@ public abstract class Building_BaseRange<T> : Building_BaseLimitation<T>, IRange
         ChangeGlow();
         if (Extension.TargetCellResolver.NeedClearingCache)
         {
-            MapManager.AfterAction(180, ClearAllTargetCellCache);
+            MapManager.AfterAction(CACHE_CLEAR_INTERVAL_TICKS, ClearAllTargetCellCache);
         }
     }
 

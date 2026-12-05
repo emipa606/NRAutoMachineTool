@@ -23,7 +23,7 @@ public class Building_ItemPuller : Building_BaseLimitation<Thing>
     public ThingFilter Filter => filter;
 
     public override Graphic Graphic => Ops.Option(base.Graphic as Graphic_Selectable).Fold(base.Graphic)(g =>
-        g.Get("NR_AutoMachineTool/Buildings/Puller/Puller" + (active ? "1" : "0")));
+        g?.Get("NR_AutoMachineTool/Buildings/Puller/Puller" + (active ? "1" : "0"))!);
 
     public override void ExposeData()
     {

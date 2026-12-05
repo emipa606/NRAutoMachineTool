@@ -46,11 +46,6 @@ public class Mod_AutoMachineTool : Mod
 
         private static readonly Dictionary<string, PropertyInfo> fieldValueProps = new();
 
-        private Type autopsyRecipeDefsType;
-
-        private bool initializedAtRuntime;
-        private Type modType;
-
         private RecipeDef Recipe_AutopsyAdvanced;
 
         private RecipeDef Recipe_AutopsyAnimal;
@@ -58,6 +53,11 @@ public class Mod_AutoMachineTool : Mod
         private RecipeDef Recipe_AutopsyBasic;
 
         private RecipeDef Recipe_AutopsyGlitterworld;
+
+        private Type autopsyRecipeDefsType;
+
+        private bool initializedAtRuntime;
+        private Type modType;
 
         private Type recipeInfoType;
 
@@ -79,12 +79,17 @@ public class Mod_AutoMachineTool : Mod
                     settingHandlerType = hugsAsm.GetType("HugsLib.Settings.SettingHandle`1"),
                     recipeInfoType = hopmAsm.GetType("Autopsy.RecipeInfo")
                 };
-                hopmMod.traverseBody = hopmAsm.GetType("Autopsy.NewMedicalRecipesUtility").GetMethod(
-                    "TraverseBody", [
-                        hopmMod.recipeInfoType,
-                        typeof(Corpse),
-                        typeof(float)
-                    ]);
+                if (hopmMod.recipeInfoType != null)
+                {
+                    hopmMod.traverseBody = hopmAsm.GetType("Autopsy.NewMedicalRecipesUtility")
+                        ?.GetMethod(
+                            "TraverseBody", [
+                                hopmMod.recipeInfoType,
+                                typeof(Corpse),
+                                typeof(float)
+                            ]);
+                }
+
                 hopmMod.autopsyRecipeDefsType = hopmAsm.GetType("Autopsy.Util.AutopsyRecipeDefs");
                 return Ops.Just(hopmMod);
             }
@@ -187,7 +192,7 @@ public class Mod_AutoMachineTool : Mod
                 foreach (var item in ingredients.OfType<Corpse>())
                 {
                     list.AddRange(
-                        (IEnumerable<Thing>)traverseBody.Invoke(null, [obj3, item, skillChance]));
+                        (IEnumerable<Thing>)traverseBody.Invoke(null, [obj3, item, skillChance]) ?? []);
                 }
 
                 __result = list;

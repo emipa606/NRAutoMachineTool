@@ -7,9 +7,8 @@ namespace NR_AutoMachineTool;
 
 public abstract class Building_BaseLimitation<T> : Building_BaseMachine<T>, IProductLimitation where T : Thing
 {
-    private bool productLimitation;
-
     private int productLimitCount = 100;
+    private bool productLimitation;
 
     private ILoadReferenceable slotGroupParent;
 
@@ -36,7 +35,7 @@ public abstract class Building_BaseLimitation<T> : Building_BaseMachine<T>, IPro
         Scribe_Values.Look(ref productLimitation, "productLimitation");
         if (Scribe.mode == LoadSaveMode.Saving)
         {
-            slotGroupParentLabel = TargetSlotGroup.Select(s => s.parent.SlotYielderLabel()).GetOrDefault(null);
+            slotGroupParentLabel = TargetSlotGroup.Select(s => s.parent.SlotYielderLabel()).GetOrDefault(null!);
             slotGroupParent = (from s in TargetSlotGroup
                 select s.parent
                 into p

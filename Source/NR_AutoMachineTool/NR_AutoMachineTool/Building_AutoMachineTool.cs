@@ -37,11 +37,11 @@ public class Building_AutoMachineTool : Building_BaseRange<Building_AutoMachineT
 
     private UnfinishedThing unfinished;
 
+    [Unsaved] private Option<Building_WorkTable> workTable;
+
     [Unsaved] private Option<Effecter> workingEffect = Ops.Nothing<Effecter>();
 
     [Unsaved] private Option<Sustainer> workingSound = Ops.Nothing<Sustainer>();
-
-    [Unsaved] private Option<Building_WorkTable> workTable;
 
     public Building_AutoMachineTool()
     {
@@ -183,21 +183,22 @@ public class Building_AutoMachineTool : Building_BaseRange<Building_AutoMachineT
                 return Ops.Option((Bill)bill_PawnForbidded);
             }
 
-            if (b is Bill_ProductionWithUft uft)
+            switch (b)
             {
-                bill_PawnForbidded = uft.CopyTo(
-                    (Bill_ProductionWithUftPawnForbidded)Activator.CreateInstance(
-                        typeof(Bill_ProductionWithUftPawnForbidded), uft.recipe));
-                uft.repeatMode = BillRepeatModeDefOf.Forever;
-                bill_PawnForbidded.Original = uft;
-            }
-            else if (b is Bill_Production production)
-            {
-                bill_PawnForbidded = production.CopyTo(
-                    (Bill_ProductionPawnForbidded)Activator.CreateInstance(typeof(Bill_ProductionPawnForbidded),
-                        production.recipe));
-                production.repeatMode = BillRepeatModeDefOf.Forever;
-                bill_PawnForbidded.Original = production;
+                case Bill_ProductionWithUft uft:
+                    bill_PawnForbidded = uft.CopyTo(
+                        (Bill_ProductionWithUftPawnForbidded)Activator.CreateInstance(
+                            typeof(Bill_ProductionWithUftPawnForbidded), uft.recipe));
+                    uft.repeatMode = BillRepeatModeDefOf.Forever;
+                    bill_PawnForbidded?.Original = uft;
+                    break;
+                case Bill_Production production:
+                    bill_PawnForbidded = production.CopyTo(
+                        (Bill_ProductionPawnForbidded)Activator.CreateInstance(typeof(Bill_ProductionPawnForbidded),
+                            production.recipe));
+                    production.repeatMode = BillRepeatModeDefOf.Forever;
+                    bill_PawnForbidded?.Original = production;
+                    break;
             }
 
             return Ops.Option((Bill)bill_PawnForbidded);
@@ -222,18 +223,15 @@ public class Building_AutoMachineTool : Building_BaseRange<Building_AutoMachineT
                 return Ops.Option(value);
             }
 
-            if (b is Bill_ProductionWithUft uft)
+            value = b switch
             {
-                value = uft.CopyTo(
-                    (Bill_ProductionWithUft)Activator.CreateInstance(
-                        bill_PawnForbidded.Original?.GetType() ?? typeof(Bill_ProductionWithUft), uft.recipe));
-            }
-            else if (b is Bill_Production production)
-            {
-                value = production.CopyTo(
+                Bill_ProductionWithUft uft => uft.CopyTo((Bill_ProductionWithUft)Activator.CreateInstance(
+                    bill_PawnForbidded.Original?.GetType() ?? typeof(Bill_ProductionWithUft), uft.recipe)),
+                Bill_Production production => production.CopyTo(
                     (Bill_Production)Activator.CreateInstance(
-                        bill_PawnForbidded.Original?.GetType() ?? typeof(Bill_Production), production.recipe));
-            }
+                        bill_PawnForbidded.Original?.GetType() ?? typeof(Bill_Production), production.recipe)),
+                _ => value
+            };
 
             return Ops.Option(value);
         }));
@@ -424,7 +422,7 @@ public class Building_AutoMachineTool : Building_BaseRange<Building_AutoMachineT
                 var consumable2 = grouped1.Find(x => x.def == r.thing.def).consumable;
                 var thingAmount = consumable2.Find(x => x.thing == r.thing);
                 consumable2.Remove(thingAmount);
-                thingAmount.count -= r.count;
+                thingAmount?.count -= r.count;
                 consumable2.Add(thingAmount);
             });
             grouped = Grouping(grouped.SelectMany(x => x.consumable).ToList());

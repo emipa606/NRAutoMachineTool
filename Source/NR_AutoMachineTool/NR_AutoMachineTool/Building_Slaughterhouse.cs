@@ -138,7 +138,7 @@ public class Building_Slaughterhouse : Building_BaseRange<Pawn>, ISlaughterhouse
         }
 
         var targets = ShouldSlaughterPawns();
-        target = enumerable.Where(p => targets.Contains(p)).FirstOption().GetOrDefault(null);
+        target = enumerable.Where(targets.Contains).FirstOption().GetOrDefault(null);
         if (target != null)
         {
             PawnUtility.ForceWait(target, 15000, null, true);

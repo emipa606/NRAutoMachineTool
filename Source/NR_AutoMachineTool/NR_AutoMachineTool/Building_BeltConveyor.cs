@@ -438,7 +438,7 @@ internal class Building_BeltConveyor : Building_BaseMachine<Thing>, IBeltConbeyo
             target.DeSpawn();
         }
 
-        return target != null;
+        return true;
     }
 
     protected override bool FinishWorking(Thing working, out List<Thing> products)

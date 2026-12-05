@@ -59,7 +59,7 @@ public class MapTickManager(Map map) : MapComponent(map)
         base.MapComponentUpdate();
         (from p in (from r in Ops.Option(Find.MainTabsRoot.OpenTab)
                     select r.TabWindow).SelectMany(w => Ops.Option(w as MainTabWindow_Architect))
-                .SelectMany(a => Ops.Option(a.selectedDesPanel))
+                .SelectMany(a => Ops.Option(a?.selectedDesPanel))
             where p.def.defName == "NR_AutoMachineTool_DesignationCategory"
             select p).ForEach(delegate { OverlayDrawHandler_UGConveyor.DrawOverlayThisFrame(); });
         if (Find.Selector.FirstSelectedObject is IBeltConbeyorLinkable)

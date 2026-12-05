@@ -44,17 +44,13 @@ public class Building_Repairer : Building_BaseRange<Building_Repairer>
         target = this;
         var cells = GetAllTargetCells();
         working ??= (from t in Map.listerThings.ThingsInGroup(ThingRequestGroup.Shell)
-            where cells.Contains(t.Position)
-            select t).SelectMany(t => Ops.Option(t as Fire)).FirstOption().GetOrDefault(null);
-
-        if (working == null)
-        {
-            working = (from t in Map.listerBuildingsRepairable.RepairableBuildings(Faction.OfPlayer)
-                where cells.Contains(t.Position)
-                where t.def.category == ThingCategory.Building
-                where t.HitPoints < t.MaxHitPoints
-                select t).FirstOption().GetOrDefault(null);
-        }
+                        where cells.Contains(t.Position)
+                        select t).SelectMany(t => Ops.Option(t as Fire)).FirstOption().GetOrDefault(null) ??
+                    (from t in Map.listerBuildingsRepairable.RepairableBuildings(Faction.OfPlayer)
+                        where cells.Contains(t.Position)
+                        where t.def.category == ThingCategory.Building
+                        where t.HitPoints < t.MaxHitPoints
+                        select t).FirstOption().GetOrDefault(null);
 
         if (working == null)
         {

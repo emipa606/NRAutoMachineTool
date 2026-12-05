@@ -1,36 +1,18 @@
-# Copilot Instruction File for NR_AutoMachineTool (Continued)
-
+# GitHub Copilot Instructions for NR_AutoMachineTool (Continued)
 ## Mod Overview and Purpose
-NR_AutoMachineTool (Continued) is a RimWorld mod focused on introducing advanced machinery to automate various tasks within the game. It is an update of the original mod by nullres, featuring enhanced functionalities and bug fixes. The mod aims to streamline in-game activities like crafting, farming, mining, and resource management, allowing players to automate these processes and focus on other strategic aspects of the game.
-
+NR_AutoMachineTool (Continued) is an update to the nullres mod, which adds various automation machines to the game. The mod includes features such as corrected power-output info and a visible shield bubble to the shield building. The mod is currently under development and may contain bugs.
 ## Key Features and Systems
-- **Automation Machines**: Introduces multiple new machines for automation, including AutoMachineTool, BeltConveyor, Item Puller, Planter, Harvester, Slaughterhouse, AnimalResourceGatherer, AutoMiner, AutoCleaner, WallLight, AutoRepairer, Stunner, ShieldGenerator, Material Converter, and PowerfulPowerPlant.
-- **Shield Building**: Adds a visible shield bubble to the shield generator to provide a clear indication of protected areas.
-- **Power Management**: Corrects and updates the power-output information for better resource management.
-
+- Corrected power-output info
+- Visible shield bubble to the shield building
+- Automation machines such as AutoMachineTool, BeltConveyor, Item Puller, Planter, Harvester, Slaughterhouse, AnimalResourceGatherer, AutoMiner, AutoCleaner, WallLight, AutoRepairer, Stunner, ShieldGenerator, Material Converter, PowerfulPowerPlant
 ## Coding Patterns and Conventions
-- **Naming Conventions**: Consistent use of PascalCase for type names and method names. Public properties and fields also follow PascalCase, while private fields use camelCase prefixed with an underscore (_).
-- **File Organization**: C# source files are organized by functionality, with one major type per file.
-- **Defining Methods**: Methods such as `DrawModSetting`, `DrawPower`, and `ExposeData` provide customization and data serialization for machines.
-
+The mod is written in C# and uses XML for defining game objects and their properties. The code follows standard C# conventions, with classes and methods named in PascalCase, and variables in camelCase. The mod uses the RimWorld API for interacting with the game world and its objects.
 ## XML Integration
-- XML files are used extensively for defining new game elements and attributes specific to the mod.
-- Various XML definitions include `DesignationCategoryDef`, `EffecterDef`, `HediffDef`, and `ResearchProjectDef` to integrate new machinery, effects, health conditions, special filters, and research projects into the game.
-- Ensure correct XML syntax and structure for seamless integration with RimWorld’s game engine.
-
+The mod includes various XML files that define game objects such as buildings, effects, hediffs, and research projects. These files are located in the `Defs` directory of the mod. When the mod is loaded, these XML files are parsed by the RimWorld game engine to add the defined objects to the game world.
 ## Harmony Patching
-- Harmony is used for runtime patching to modify existing game methods and behaviors.
-- Carefully crafted prefix, postfix, and transpiler methods must be created to ensure compatibility with base game mechanics and other mods.
-- Use appropriate attributes and method signatures to target necessary game functions for patching.
-
+The mod uses Harmony patching to modify the behavior of existing game objects and methods. Harmony patches are written in C# and are located in the `Patches` directory of the mod. These patches are applied to the game code using the Harmony library, which allows the mod to override or extend the behavior of existing game methods.
 ## Suggestions for Copilot
-- **Machine Setup**: Assist in creating configuration and initialization methods for new machinery, including power specifications and automation logic.
-- **Performance Optimization**: Recommend efficient coding practices to manage performance impact from multiple automated processes running simultaneously.
-- **Error Handling**: Provide patterns and techniques for robust error handling, especially with integrating numerous machines and Harmony patches.
-- **Localization Support**: Assist with adding proper localization support for new content to make the mod accessible to a wider audience.
-- **Testing and Debugging**: Generate unit tests and debugging methods specific to the features and functionality of the NR_AutoMachineTool mod.
-
-By following these instructions, developers working on NR_AutoMachineTool (Continued) can leverage GitHub Copilot to improve and extend the mod's capabilities, ensuring a rich and seamless automation experience for players of RimWorld.
+When using Copilot, it is recommended to focus on the specific task at hand and provide Copilot with as much context as possible. This will help Copilot generate code that is more relevant and accurate to your needs. Additionally, it is important to review and test the code generated by Copilot to ensure that it meets the mod's requirements and does not introduce any bugs or unintended behavior.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -41,7 +23,17 @@ By following these instructions, developers working on NR_AutoMachineTool (Conti
 - For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
 
 
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
+
 ## Hard rules (must follow)
 - Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
 - Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
 

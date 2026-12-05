@@ -32,11 +32,6 @@ public class Building_MaterialMahcine : Building_WorkTable, IBillNotificationRec
 
     private static float Loss => 0.3f;
 
-    private static bool IsCorpseThingDef(ThingDef def)
-    {
-        return def?.thingClass != null && typeof(Corpse).IsAssignableFrom(def.thingClass);
-    }
-
     public void OnComplete(Bill_Production bill, List<Thing> ingredients)
     {
         if ("NR_AutoMachineTool.ScanMaterial" != bill.recipe.defName)
@@ -101,6 +96,11 @@ public class Building_MaterialMahcine : Building_WorkTable, IBillNotificationRec
         return new Bill_ProductionNotifyComplete(recipe);
     }
 
+    private static bool IsCorpseThingDef(ThingDef def)
+    {
+        return def?.thingClass != null && typeof(Corpse).IsAssignableFrom(def.thingClass);
+    }
+
     private static void RegisterToEnergyRecipes()
     {
         energyThingDef ??= ThingDef.Named("NR_AutoMachineTool_MaterialEnergy");
@@ -114,11 +114,11 @@ public class Building_MaterialMahcine : Building_WorkTable, IBillNotificationRec
                 select t);
             toEnergyRecipes =
             [
-                CreateToEnergyRecipeDef("NR_AutoMachineTool.ToEnergy10",
+                CreateToEnergyRecipeDef(ToEnergy10DefName,
                     "NR_AutoMachineTool.MaterialMachine.RecipeToEnergyLabel".Translate(10),
                     "NR_AutoMachineTool.MaterialMachine.RecipeToEnergyJobName".Translate(10), 300f, 10, toEnergyDefs),
 
-                CreateToEnergyRecipeDef("NR_AutoMachineTool.ToEnergy100",
+                CreateToEnergyRecipeDef(ToEnergy100DefName,
                     "NR_AutoMachineTool.MaterialMachine.RecipeToEnergyLabel".Translate(100),
                     "NR_AutoMachineTool.MaterialMachine.RecipeToEnergyJobName".Translate(100), 1000f, 100, toEnergyDefs)
             ];
@@ -140,7 +140,7 @@ public class Building_MaterialMahcine : Building_WorkTable, IBillNotificationRec
             where !IsCorpseThingDef(t)
             where Ops.GetEnergyAmount(t) > 0.1f
             select t);
-        scanMaterialRecipe = CreateScanMaterialRecipeDef("NR_AutoMachineTool.ScanMaterial",
+        scanMaterialRecipe = CreateScanMaterialRecipeDef(ScanMaterialDefName,
             "NR_AutoMachineTool.MaterialMachine.RecipeScanMaterialLabel".Translate(),
             "NR_AutoMachineTool.MaterialMachine.RecipeScanMaterialJobName".Translate(), 5000f, toEnergyDefs2);
         DefDatabase<RecipeDef>.Add(scanMaterialRecipe);

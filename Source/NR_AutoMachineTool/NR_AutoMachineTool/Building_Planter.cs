@@ -76,8 +76,8 @@ public class Building_Planter : Building_BaseRange<Thing>
             !grower.GetPlantDefToGrow().CanEverPlantAt(cell, Map) ||
             !PlantUtility.GrowthSeasonNow(cell, Map, grower.GetPlantDefToGrow()) ||
             !PlantUtility.SnowAllowsPlanting(cell, Map) ||
-            !Ops.Option(grower as Zone_Growing).Fold(true)(z => z.allowSow) ||
-            !Ops.Option(grower as Building_PlantGrower).Fold(true)(b => b.CanAcceptSowNow()) ||
+            !Ops.Option(grower as Zone_Growing).Fold(true)(z => z is { allowSow: true }) ||
+            !Ops.Option(grower as Building_PlantGrower).Fold(true)(b => b != null && b.CanAcceptSowNow()) ||
             !(grower.GetPlantDefToGrow().plant.sowMinSkill <= SkillLevel) ||
             PlantUtility.AdjacentSowBlocker(grower.GetPlantDefToGrow(), cell, Map) != null)
         {
